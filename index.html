@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Princess 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fff0e1, #ffd6ba);
+      font-family: 'Georgia', serif;
+      color: #5a3b1c;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 700px;
+      text-align: center;
+      font-size: 1.3rem;
+      line-height: 2.2rem;
+      padding: 20px;
+    }
+
+    .birthday {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #e8a87c;
+      opacity: 0;
+      animation: fadeInScale 2s forwards;
+      text-shadow: 0 0 10px rgba(255, 175, 100, 0.7);
+    }
+
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1.5s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="content">
+    <div class="birthday">🎂 Happy Birthday, My Princess 💖</div>
+  </div>
+
+  <script>
+    const message = [
+      "To the most beautiful person I ever met.",
+      "Everyday I spend with you is a gift but today is extra special because it's your day,",
+      "the day dedicated to the single most beautiful, most awesome person in the world and God's greatest gift to me.",
+      "Today's the day the world got blessed with such a beautiful soul.",
+      "You make everyday brighter — your smile, your voice, the way you care, the way you love.",
+      "",
+      "I'm so very thankful for you — for the moments, late night talks, calls and your presence in my life.",
+      "I hope today fills your heart with so much joy as you've brought into my life.",
+      "You deserve all the love, happiness and the best things life has to offer,",
+      "and I'll spend forever making sure you never forget how amazing you are.",
+      "",
+      "Happy Birthday, my princess, from Sweet :> with love 💛"
+    ];
+
+    const container = document.getElementById("content");
+
+    // Add each line with delay after birthday animation
+    setTimeout(() => {
+      message.forEach((line, i) => {
+        const div = document.createElement("div");
+        div.textContent = line;
+        div.className = "line";
+        div.style.animationDelay = `${i * 2}s`;
+        container.appendChild(div);
+      });
+    }, 2500);
+  </script>
+</body>
+</html>
